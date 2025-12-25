@@ -93,27 +93,15 @@ print(f"OTP FOUND: {otp}")
 driver.switch_to.default_content()
 driver.switch_to.window(driver.window_handles[0])
 
+
 # OTP input 
 otp_boxes = WebDriverWait(driver, 10).until(
-    EC.presence_of_all_elements_located((By.XPATH, "//input[@maxlength='1']"))  # Looking for text-type input boxes
+    EC.presence_of_all_elements_located((By.CSS_SELECTOR, "input[data-input-otp='true']")) 
 )
 
-otp = "192244"
-for i in range(6):
-    otp_boxes[i].send_keys(otp[i])
+print("otp boxes found ..runing uptohere")
+print(len(otp_boxes))
 
-# Ensure that OTP input fields are visible
-for i, box in enumerate(otp_boxes):
-    if i < len(otp):  # Ensure we only fill the digits of the OTP
-        box.clear()  
-        box.send_keys(otp[i])
+otp_boxes[0].send_keys(otp)
 
-# Verify btn
-verify_code_button = WebDriverWait(driver, 10).until(
-    EC.element_to_be_clickable((By.XPATH, "//button[contains(text(),'Verify Code')]"))
-)
-verify_code_button.click()  # Click "Verify Code" again after entering OTP
-print("Verify Code button clicked again after entering OTP.")
-
-# ----------------- CLOSE BROWSER -----------------
 driver.quit()
